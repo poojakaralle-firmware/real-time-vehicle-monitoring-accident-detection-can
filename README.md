@@ -1,171 +1,274 @@
-# real-time-vehicle-monitoring-accident-detection-can
-A CAN-based vehicle monitoring and accident detection system using LPC2129 ARM7, MCP2551, and MMA7660 accelerometer. Implements multi-node CAN communication, fuel monitoring using ADC, indicator control, I2C sensor interfacing, and LCD display using Embedded C.
+## Table of Contents
 
-## 1. Project Overview
+1. [Overview](#overview)
+2. [Features](#features)
+3. [System Architecture](#system-architecture)
+4. [Hardware Requirements](#hardware-requirements)
+5. [Software Requirements](#software-requirements)
+6. [Hardware Connections](#hardware-connections)
+7. [How It Works](#how-it-works)
+8. [CAN Nodes](#can-nodes)
+9. [I2C Communication](#i2c-communication)
+10. [Accelerometer](#accelerometer)
+11. [Getting Started – Technical Hardware Operation](#getting-started--technical-hardware-operation)
 
-This project implements a real-time vehicle monitoring and accident detection system using CAN (Controller Area Network) communication.
+# Real-Time Vehicle Monitoring and Accident Detection Using CAN
 
-The system uses multiple microcontroller nodes to monitor vehicle parameters and communicate information through a CAN bus.
+## 1. Overview
 
-The main objective is to improve vehicle safety by monitoring fuel level, indicator status and accident conditions, and transmitting relevant information between different nodes.
+The **Real-Time Vehicle Monitoring and Accident Detection System** is an embedded automotive project developed using LPC2129 ARM7 microcontrollers and CAN (Controller Area Network) communication.
 
-## 2. Objectives
+The system monitors important vehicle parameters such as fuel level, turn indicators and acceleration. Multiple microcontroller nodes communicate through the CAN bus to exchange vehicle information. An MMA7660 accelerometer interfaces with the controller through I2C to provide acceleration data for accident detection.
 
-- Implement CAN communication between multiple microcontroller nodes.
-- Monitor vehicle fuel level using an ADC.
-- Control and monitor vehicle indicators.
-- Detect accident conditions using an MMA7660 accelerometer.
-- Implement I2C communication between the microcontroller and accelerometer.
-- Display vehicle information using an LCD.
-- Understand real-time embedded communication and interrupt handling.
+The project demonstrates multi-node CAN communication, ADC-based sensor interfacing, I2C communication, external interrupts and LCD interfacing using Embedded C.
 
-## Block diagram: 
+## 2. Features
 
+- Multi-node communication using CAN protocol.
+- Real-time fuel-level monitoring using ADC.
+- Left and right indicator control.
+- Accelerometer interfacing using I2C.
+- Acceleration monitoring for accident detection.
+- LCD-based vehicle information display.
+- Interrupt-based event handling.
+- CAN message transmission and reception using LPC2129.
 
-## 3. Hardware Components
+## 3. System Architecture
 
-| Component | Purpose |
+The system consists of three CAN nodes connected through a common CAN bus.
+
+- **Main Node:** Coordinates vehicle monitoring operations and handles communication between nodes.
+- **Indicator Node:** Controls left and right turn indicators based on received CAN messages.
+- **Fuel Node:** Reads the fuel-level input through ADC and transmits fuel information over CAN.
+
+The MMA7660 accelerometer provides acceleration data through the I2C interface for accident-related monitoring.
+
+### System Block Diagram
+
+![CAN System Architecture](hardware/can_system_architecture.png)
+
+## 4. Hardware Requirements
+
+| Component | Description |
 |---|---|
-| LPC2129 ARM7 | Main microcontroller |
-| MCP2551 | CAN transceiver |
-| MMA7660 | Accelerometer for accident detection |
-| ADC | Fuel-level monitoring |
-| LCD | Display vehicle information |
-| LEDs | Indicator status demonstration |
-| CAN Bus | Communication between nodes |
-| Power Supply | System power |
+| LPC2129 ARM7 | Main embedded microcontroller |
+| MCP2551 | CAN bus transceiver |
+| MMA7660 | 3-axis accelerometer |
+| LCD | Vehicle information display |
+| LEDs | Left and right indicator outputs |
+| Fuel-level sensor / analog input | Fuel-level measurement |
+| CAN bus connections | Communication between nodes |
+| Power supply | Regulated supply for the hardware |
 
-## 4. Software and Development Tools
+## 5. Software Requirements
 
-- Embedded C
-- Keil uVision
-- Flash Magic
-- ARM7 LPC2129
-- CAN Protocol
-- I2C Protocol
-- ADC Programming
-- Interrupt Programming
+| Software / Language | Purpose |
+|---|---|
+| Embedded C | Firmware development |
+| Keil µVision | Code development and compilation |
+| Flash Magic | Programming the microcontroller |
+| LPC2129 peripheral libraries / register definitions | Hardware peripheral configuration |
 
-## 5. System Architecture
+## 6. Hardware Connections
 
-The project consists of three CAN communication nodes:
+The following table summarizes the project interfaces. GPIO assignments marked as requiring verification must be confirmed against the final application source code and circuit schematic.
 
-1. Main Node – Receives and processes vehicle information.
-2. Indicator Node – Handles vehicle indicator information.
-3. Fuel Node – Monitors fuel level and transmits fuel information.
+| LPC2129 Pin / Interface | Connected Component | Component Pin / Interface | Purpose |
+|---|---|---|---|
+| P0.24 | MCP2551 | TXD | CAN transmission |
+| P0.25 | MCP2551 | RXD | CAN reception |
+| CAN controller | MCP2551 | CANH, CANL | Differential CAN bus communication |
+| P0.2 | MMA7660 | SDA | I2C data |
+| P0.3 | MMA7660 | SCL | I2C clock |
+| P0.28 (AD1.1) | Fuel-level analog input | Analog output | Fuel-level measurement |
+| P0.1 (EINT0) | External interrupt input | Signal input | External event detection |
+| P0.7 (EINT2) | External interrupt input | Signal input | External event detection |
+| GPIO (verify in source) | Left indicator LED | Control connection | Left indicator control |
+| GPIO (verify in source) | Right indicator LED | Control connection | Right indicator control |
+| GPIO (verify in source) | LCD | RS, EN, data | Display interface |
+| GND | External components | GND | Common ground |
 
-The nodes communicate using CAN bus through MCP2551 CAN transceivers.
+**Note:** P0.25 is configured as CAN1 receiver in the CAN driver. Confirm the remaining pin assignments and physical package pin numbers using the final schematic. Use appropriate supply voltages and CAN bus termination according to the component datasheets.
 
-The MMA7660 accelerometer communicates with the microcontroller using I2C to detect accident-related movement.
+## 7. How It Works
 
-## 6. Working Principle
+The system operates through sensor data acquisition, CAN communication and output control.
 
-### Fuel Monitoring
+1. **Initialization:** The LPC2129 microcontrollers initialize their required peripherals, including CAN, GPIO, ADC, I2C and LCD interfaces.
+2. **Fuel Monitoring:** The fuel node reads the analog fuel-level signal using the ADC peripheral and converts it into a digital value.
+3. **CAN Transmission:** The fuel information is packed into a CAN frame and transmitted through the MCP2551 transceiver.
+4. **CAN Reception:** The receiving node checks the CAN receive buffer, reads the received identifier and data, and processes the message.
+5. **Indicator Control:** The indicator node processes received commands and controls the corresponding left or right indicator output.
+6. **Acceleration Monitoring:** The LPC2129 communicates with the MMA7660 accelerometer through I2C and reads acceleration data.
+7. **Accident Monitoring:** The acceleration readings are used by the application logic to identify conditions associated with a possible accident.
+8. **LCD Display:** Vehicle monitoring information is displayed on the LCD.
 
-- The fuel-level input is read through the ADC.
-- The ADC value is converted into a percentage.
-- Fuel information is transmitted through CAN.
-- The receiving node processes the received information.
+## 8. CAN Nodes
 
-### Indicator Monitoring
+The project uses multiple LPC2129-based nodes communicating through the CAN bus.
 
-- Indicator commands are communicated through CAN.
-- The receiving node processes the commands.
-- LEDs demonstrate left and right indicator operations.
+### 8.1 Main Node
 
-### Accident Detection
+- Coordinates vehicle monitoring operations.
+- Handles CAN communication.
+- Processes information received from other nodes.
+- Supports vehicle status monitoring.
 
-- The MMA7660 accelerometer measures acceleration.
-- The microcontroller reads sensor information through I2C.
-- Accident-related conditions are detected based on the programmed logic.
-- An accident alert is communicated through the system.
+### 8.2 Indicator Node
 
-### LCD Display
+- Receives indicator commands through CAN.
+- Identifies the requested indicator operation.
+- Controls the left and right indicator LEDs through GPIO.
+- Demonstrates distributed control using CAN communication.
 
-The LCD displays the relevant vehicle monitoring information received or processed by the system.
+### 8.3 Fuel Node
 
-## 7. Communication Protocols
+- Reads the fuel-level analog signal using the ADC peripheral.
+- Converts the ADC result into a fuel-level representation.
+- Transmits the fuel information through the CAN controller.
+- Enables other nodes to receive fuel-monitoring information.
 
-### CAN Protocol
+### CAN Communication Configuration
 
-CAN is used for communication between the distributed microcontroller nodes.
+| Parameter | Configuration |
+|---|---|
+| Controller | LPC2129 CAN1 |
+| Transceiver | MCP2551 |
+| Peripheral Clock (PCLK) | 15 MHz |
+| CAN Bit Rate | 125 kbps |
+| Time Quanta | 15 |
+| Sample Point | Approximately 70% |
+| Acceptance Filter | Bypass mode enabled |
 
-Key concepts implemented:
-- CAN initialization
-- CAN bit timing configuration
-- CAN message transmission
-- CAN message reception
-- CAN identifiers
-- Acceptance filter configuration
+### CAN Frame Handling
 
-### I2C Protocol
+The CAN driver uses a structure named `CANF` to store CAN frame information.
 
-I2C is used for communication between LPC2129 and the MMA7660 accelerometer.
+It contains:
 
-Key concepts:
-- START condition
-- STOP condition
-- Slave addressing
-- ACK and NACK
-- Data transmission and reception
+- **ID:** CAN message identifier.
+- **RTR:** Remote Transmission Request bit.
+- **DLC:** Data Length Code.
+- **FF:** Frame format field.
+- **DATA1 and DATA2:** Data payload storage.
 
-### ADC
+The transmission function loads the identifier, frame information and payload into the CAN transmit buffer. The reception function checks the receive-buffer status and extracts the received frame.
 
-ADC is used to read the analog fuel-level input and convert it into a digital value.
+The CAN driver uses the LPC2129 CAN registers, including `C1MOD`, `C1BTR`, `C1TID1`, `C1TFI1`, `C1TDA1`, `C1TDB1`, `C1RID`, `C1RFS`, `C1RDA` and `C1RDB`.
 
-## 8. Microcontroller and Hardware Configuration
+## 9. I2C Communication
 
-- Microcontroller: LPC2129
-- CAN transceiver: MCP2551
-- CAN controller: On-chip CAN peripheral
-- CAN clock configuration: PCLK = 15 MHz
-- CAN baud rate: 125 kbps
-- I2C clock: 100 kHz
-- Accelerometer: MMA7660
-- Fuel input: ADC channel AIN1
+I2C (Inter-Integrated Circuit) is a synchronous serial communication protocol used to interface the MMA7660 accelerometer with the LPC2129 microcontroller.
 
-Refer to the hardware documentation for the complete pin connections.
+### I2C Connections
 
-## 9. Project Applications
+| LPC2129 Pin | Function | MMA7660 Pin |
+|---|---|---|
+| P0.2 | SDA0 | SDA |
+| P0.3 | SCL0 | SCL |
+| GND | Ground | GND |
+| Supply | Power | VDD |
 
-- Automotive electronic systems
-- Vehicle monitoring systems
-- Accident detection systems
-- Distributed embedded systems
-- CAN-based industrial communication
+### I2C Working Principle
 
-## 10. Learning Outcomes
+1. The LPC2129 acts as the I2C master.
+2. It generates the clock signal on SCL.
+3. The master generates a START condition.
+4. The sensor address and read/write bit are transmitted.
+5. The MMA7660 acknowledges the communication.
+6. The master accesses the required sensor registers.
+7. Acceleration data is read through SDA.
+8. A STOP condition terminates the transaction.
 
-Through this project, I gained practical knowledge of:
+The I2C interface uses SDA for data transfer and SCL for clock synchronization.
 
-- ARM7 LPC2129 microcontroller programming.
-- CAN communication and message handling.
-- I2C protocol implementation.
-- ADC interfacing.
-- Interrupt handling.
-- Sensor interfacing.
-- Embedded C programming.
-- Multi-node embedded system development.
+## 10. Accelerometer
 
-## 11. Future Enhancements
+The MMA7660 is a 3-axis digital accelerometer used to measure acceleration along the X, Y and Z axes.
 
-- GPS-based vehicle location tracking.
-- GSM-based emergency notification.
-- Cloud-based vehicle monitoring.
-- Advanced accident detection algorithms.
-- Real-time vehicle diagnostics.
+### Working Principle
 
-## 12. Repository Structure
+- The accelerometer senses changes in acceleration along three axes.
+- It provides digital acceleration readings through its internal registers.
+- The LPC2129 accesses these registers through I2C communication.
+- The application processes the acceleration values to monitor vehicle movement.
+- Acceleration changes can be used as inputs to accident-detection logic.
 
-- `source_code/` – Embedded C source files.
-- `hardware/` – Hardware connections and component information.
-- `docs/` – Project documentation and protocol explanations.
-- `images/` – Project photographs and diagrams.
-- `simulation/` – Simulation files, if available.
+The accelerometer provides motion information that can help identify sudden vehicle movements or impact-related conditions. Actual accident detection depends on the threshold and decision logic implemented in the application firmware.
+
+## 11. Getting Started – Technical Hardware Operation
+
+This section explains the sequence of hardware operation when the system is powered on.
+
+### Step 1: Power Supply
+
+The LPC2129 microcontrollers, CAN transceivers, accelerometer and other external components receive their required regulated power supplies.
+
+### Step 2: Microcontroller Initialization
+
+The LPC2129 initializes the required hardware peripherals:
+
+- GPIO configuration
+- CAN controller initialization
+- ADC configuration
+- I2C configuration
+- LCD initialization
+- External interrupt configuration
+
+### Step 3: CAN Controller Initialization
+
+The CAN controller enters reset mode during configuration.
+
+The firmware configures the CAN bit timing register (`C1BTR`) for the required communication speed and configures the acceptance filter mode.
+
+After configuration, the controller enters normal operating mode and becomes ready for CAN communication.
+
+### Step 4: Sensor Data Acquisition
+
+The fuel node reads the analog fuel-level input through ADC.
+
+The accelerometer is accessed through I2C to retrieve acceleration readings.
+
+### Step 5: CAN Data Communication
+
+The transmitting node loads the CAN identifier, data length and payload into the CAN transmit buffer.
+
+The CAN controller transmits the frame through the MCP2551 transceiver onto the CAN bus.
+
+The receiving node checks the receive status, reads the message identifier and payload, and processes the received data.
+
+### Step 6: Output Control
+
+Based on the received CAN commands and sensor information, the application controls the indicator LEDs and updates the LCD with vehicle-monitoring information.
+
+### Step 7: Continuous Monitoring
+
+The microcontrollers continue acquiring sensor data, exchanging CAN messages and updating outputs during system operation.
+
+---
+
+## Applications
+
+- Automotive vehicle monitoring systems
+- CAN-based distributed embedded systems
+- Sensor interfacing and data acquisition
+- Vehicle safety and accident-monitoring prototypes
+- Embedded communication and control applications
+
+## Learning Outcomes
+
+- ARM7 LPC2129 peripheral programming
+- CAN protocol and multi-node communication
+- CAN controller register configuration
+- MCP2551 transceiver interfacing
+- I2C protocol and accelerometer interfacing
+- ADC-based analog sensor measurement
+- GPIO and external interrupt programming
+- Embedded C firmware development
 
 ## Author
 
-Embedded Systems Engineer | Electronics and Telecommunication Engineering
+Pooja Karalle | Electronics and Telecommunication Engineering
 
 **Project:** Real-Time Vehicle Monitoring and Accident Detection Using CAN Bus
 
