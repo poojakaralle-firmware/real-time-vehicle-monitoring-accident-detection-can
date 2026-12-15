@@ -12,7 +12,7 @@
 
 # Real-Time Vehicle Monitoring and Accident Detection Using CAN
 
-## 1. Overview
+## Overview
 
 The **Real-Time Vehicle Monitoring and Accident Detection System** is an embedded automotive project developed using LPC2129 ARM7 microcontrollers and CAN (Controller Area Network) communication.
 
@@ -20,7 +20,7 @@ The system monitors important vehicle parameters such as fuel level, turn indica
 
 The project demonstrates multi-node CAN communication, ADC-based sensor interfacing, I2C communication, external interrupts and LCD interfacing using Embedded C.
 
-## 2. Features
+## Features
 
 - Multi-node communication using CAN protocol.
 - Real-time fuel-level monitoring using ADC.
@@ -31,7 +31,7 @@ The project demonstrates multi-node CAN communication, ADC-based sensor interfac
 - Interrupt-based event handling.
 - CAN message transmission and reception using LPC2129.
 
-## 3. System Architecture
+## System Architecture
 
 The system consists of three CAN nodes connected through a common CAN bus.
 
@@ -45,7 +45,7 @@ The MMA7660 accelerometer provides acceleration data through the I2C interface f
 
 ![CAN System Architecture](hardware/can_system_architecture.png)
 
-## 4. Hardware Requirements
+## Hardware Requirements
 
 | Component | Description |
 |---|---|
@@ -58,7 +58,7 @@ The MMA7660 accelerometer provides acceleration data through the I2C interface f
 | CAN bus connections | Communication between nodes |
 | Power supply | Regulated supply for the hardware |
 
-## 5. Software Requirements
+## Software Requirements
 
 | Software / Language | Purpose |
 |---|---|
@@ -67,7 +67,7 @@ The MMA7660 accelerometer provides acceleration data through the I2C interface f
 | Flash Magic | Programming the microcontroller |
 | LPC2129 peripheral libraries / register definitions | Hardware peripheral configuration |
 
-## 6. Hardware Connections
+## Hardware Connections
 
 The following table summarizes the project interfaces. GPIO assignments marked as requiring verification must be confirmed against the final application source code and circuit schematic.
 
@@ -86,9 +86,8 @@ The following table summarizes the project interfaces. GPIO assignments marked a
 | GPIO (verify in source) | LCD | RS, EN, data | Display interface |
 | GND | External components | GND | Common ground |
 
-**Note:** P0.25 is configured as CAN1 receiver in the CAN driver. Confirm the remaining pin assignments and physical package pin numbers using the final schematic. Use appropriate supply voltages and CAN bus termination according to the component datasheets.
 
-## 7. How It Works
+## How It Works
 
 The system operates through sensor data acquisition, CAN communication and output control.
 
@@ -101,25 +100,25 @@ The system operates through sensor data acquisition, CAN communication and outpu
 7. **Accident Monitoring:** The acceleration readings are used by the application logic to identify conditions associated with a possible accident.
 8. **LCD Display:** Vehicle monitoring information is displayed on the LCD.
 
-## 8. CAN Nodes
+## CAN Nodes
 
 The project uses multiple LPC2129-based nodes communicating through the CAN bus.
 
-### 8.1 Main Node
+### Main Node
 
 - Coordinates vehicle monitoring operations.
 - Handles CAN communication.
 - Processes information received from other nodes.
 - Supports vehicle status monitoring.
 
-### 8.2 Indicator Node
+### Indicator Node
 
 - Receives indicator commands through CAN.
 - Identifies the requested indicator operation.
 - Controls the left and right indicator LEDs through GPIO.
 - Demonstrates distributed control using CAN communication.
 
-### 8.3 Fuel Node
+### Fuel Node
 
 - Reads the fuel-level analog signal using the ADC peripheral.
 - Converts the ADC result into a fuel-level representation.
@@ -154,7 +153,7 @@ The transmission function loads the identifier, frame information and payload in
 
 The CAN driver uses the LPC2129 CAN registers, including `C1MOD`, `C1BTR`, `C1TID1`, `C1TFI1`, `C1TDA1`, `C1TDB1`, `C1RID`, `C1RFS`, `C1RDA` and `C1RDB`.
 
-## 9. I2C Communication
+## I2C Communication
 
 I2C (Inter-Integrated Circuit) is a synchronous serial communication protocol used to interface the MMA7660 accelerometer with the LPC2129 microcontroller.
 
@@ -180,7 +179,7 @@ I2C (Inter-Integrated Circuit) is a synchronous serial communication protocol us
 
 The I2C interface uses SDA for data transfer and SCL for clock synchronization.
 
-## 10. Accelerometer
+## Accelerometer
 
 The MMA7660 is a 3-axis digital accelerometer used to measure acceleration along the X, Y and Z axes.
 
@@ -194,7 +193,7 @@ The MMA7660 is a 3-axis digital accelerometer used to measure acceleration along
 
 The accelerometer provides motion information that can help identify sudden vehicle movements or impact-related conditions. Actual accident detection depends on the threshold and decision logic implemented in the application firmware.
 
-## 11. Getting Started – Technical Hardware Operation
+## Getting Started – Technical Hardware Operation
 
 This section explains the sequence of hardware operation when the system is powered on.
 
