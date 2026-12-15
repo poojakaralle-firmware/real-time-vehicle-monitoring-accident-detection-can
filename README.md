@@ -1,16 +1,16 @@
 ## Table of Contents
 
-1. [Overview](#overview)
-2. [Features](#features)
-3. [System Architecture](#system-architecture)
-4. [Hardware Requirements](#hardware-requirements)
-5. [Software Requirements](#software-requirements)
-6. [Hardware Connections](#hardware-connections)
-7. [How It Works](#how-it-works)
-8. [CAN Nodes](#can-nodes)
-9. [I2C Communication](#i2c-communication)
-10. [Accelerometer](#accelerometer)
-11. [Getting Started – Technical Hardware Operation](#getting-started--technical-hardware-operation)
+- [Overview](#overview)
+- [Features](#features)
+- [System Architecture](#system-architecture)
+- [Hardware Requirements](#hardware-requirements)
+- [Software Requirements](#software-requirements)
+- [Hardware Connections](#hardware-connections)
+- [How It Works](#how-it-works)
+- [CAN Nodes](#can-nodes)
+- [I2C Communication](#i2c-communication)
+- [Accelerometer](#accelerometer)
+- [Getting Started](#getting-started)
 
 # Real-Time Vehicle Monitoring and Accident Detection Using CAN
 
