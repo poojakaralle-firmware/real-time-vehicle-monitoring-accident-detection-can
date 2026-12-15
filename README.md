@@ -1,14 +1,16 @@
-## 1. Overview
-## 2. Features
-## 3. System Architecture
-## 4. Hardware Requirements
-## 5. Software Requirements
-## 6. Hardware Connections
-## 7. How It Works
-## 8. CAN Nodes
-## 9. I2C Communication
-## 10. Accelerometer
-## 11. Getting Started
+## Table of Contents
+
+1. [Overview](#1-overview)
+2. [Features](#2-features)
+3. [System Architecture](#3-system-architecture)
+4. [Hardware Requirements](#4-hardware-requirements)
+5. [Software Requirements](#5-software-requirements)
+6. [Hardware Connections](#6-hardware-connections)
+7. [How It Works](#7-how-it-works)
+8. [CAN Nodes](#8-can-nodes)
+9. [I2C Communication](#9-i2c-communication)
+10. [Accelerometer](#10-accelerometer)
+11. [Getting Started](#11-getting-started)
 
 # Real-Time Vehicle Monitoring and Accident Detection Using CAN
 
